@@ -1,0 +1,429 @@
+.education-section {
+  position: relative;
+  background-color: #050505;
+  padding: 5rem 0;
+  overflow: hidden;
+}
+
+.education-section .container {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- NEW: Orbital Radar Background Animation --- */
+.edu-bg-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edu-glow {
+  position: absolute;
+  filter: blur(120px);
+  opacity: 0.25;
+  border-radius: 50%;
+  animation: floatOrb 15s infinite alternate ease-in-out;
+}
+
+.edu-glow-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(34, 197, 94, 0.2); /* Green glow */
+  top: 10%;
+  right: -10%;
+}
+
+.edu-glow-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(6, 182, 212, 0.2); /* Cyan glow */
+  bottom: 10%;
+  left: -10%;
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-50px, 50px) scale(1.2); }
+}
+
+/* --- NEW: Data Science Analytical Graphs --- */
+.ds-graphs-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Background grid paper style lines */
+.graph-grid line {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1px;
+}
+
+/* Bar Chart */
+.bar {
+  fill: rgba(34, 197, 94, 0.15); /* Faint green */
+  transform-origin: bottom;
+  animation: barRise 4s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-1 { animation-delay: 0s; height: 100px; }
+.bar-2 { animation-delay: 1s; height: 180px; }
+.bar-3 { animation-delay: 0.5s; height: 250px; }
+.bar-4 { animation-delay: 1.5s; height: 150px; }
+
+@keyframes barRise {
+  0% { transform: scaleY(0.5); }
+  100% { transform: scaleY(1.3); }
+}
+
+/* Line Graphs */
+.trend-line {
+  fill: none;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawLine 8s linear infinite alternate;
+}
+
+.glow-cyan {
+  stroke: #06b6d4;
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+}
+
+.faint-green {
+  stroke: rgba(34, 197, 94, 0.4);
+  stroke-width: 2px;
+  animation: drawLine 12s linear infinite alternate-reverse;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Data Points on the Line Curve */
+.data-point {
+  fill: #050505;
+  stroke: #06b6d4;
+  stroke-width: 2px;
+  animation: pointPulse 2s infinite alternate;
+}
+
+.point-1 { animation-delay: 0s; }
+.point-2 { animation-delay: 0.5s; }
+.point-3 { animation-delay: 1s; }
+.point-4 { animation-delay: 1.5s; }
+
+@keyframes pointPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0)); }
+  100% { transform: scale(1.4); filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.8)); }
+}
+
+/* Scanner Line tracking across the graph */
+.scanner-line {
+  animation: mapScan 10s linear infinite;
+}
+
+.scanner {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+}
+
+.pointer {
+  fill: #06b6d4;
+}
+
+@keyframes mapScan {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(1000px); opacity: 0; }
+}
+
+/* --- Data Science Tools Watermark --- */
+.ds-tools-watermark {
+  position: absolute;
+  bottom: 2%; /* Sits tightly in the bottom right corner */
+  right: 5%;
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0.90; /* Very low opacity so it acts strictly as background texture */
+  z-index: 0;
+  color: #06b6d4; /* Tinted to match the cyan glow of the graphs */
+  pointer-events: none;
+}
+
+.ds-tools-watermark svg {
+  animation: floatWatermark 8s infinite alternate ease-in-out;
+}
+
+/* Stagger the animations so they bob independently */
+.ds-tools-watermark svg:nth-child(2) { animation-delay: -2s; }
+.ds-tools-watermark svg:nth-child(3) { animation-delay: -4s; }
+.ds-tools-watermark svg:nth-child(4) { animation-delay: -6s; }
+
+@keyframes floatWatermark {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+
+.education-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  margin-top: 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.edu-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  position: relative;
+}
+
+.edu-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 19px;
+  height: 100%;
+  width: 2px;
+  background-color: var(--border-color);
+  z-index: 0;
+}
+
+.edu-item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.edu-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.edu-content {
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  flex-grow: 1;
+}
+
+.institution {
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.degree-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+
+.dot {
+  color: var(--accent);
+}
+
+.score {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.edu-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-family: monospace;
+  color: var(--accent);
+}
+
+/* --- NEW: Separated Certifications Section --- */
+.certifications-section {
+  margin-top: 6rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mt-5 {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.certifications-section .section-title {
+  opacity: 1;
+  transform: none;
+}
+
+.cert-header-icon {
+  color: var(--accent, #3b82f6);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 3rem;
+}
+
+.cert-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 12px;
+  background: var(--bg-secondary, #121212);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+}
+
+/* --- Top Colored Glow Line --- */
+.cert-card-top-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+/* Color Variants */
+.cert-card.orange .cert-card-top-glow { background: linear-gradient(90deg, #f97316, #ef4444); }
+.cert-card.cyan .cert-card-top-glow { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+.cert-card.green .cert-card-top-glow { background: linear-gradient(90deg, #22c55e, #10b981); }
+
+/* --- Icon & Date Header --- */
+.cert-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.cert-icon-box {
+  width: 45px;
+  height: 45px;
+  background: black;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-card.orange .cert-card-icon { color: #06b6d4; } /* Tying icon to cyan like mockup */
+.cert-card.cyan .cert-card-icon { color: #06b6d4; }
+.cert-card.green .cert-card-icon { color: #06b6d4; }
+
+.cert-date-pill {
+  font-family: monospace;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(6, 182, 212, 0.1);
+  color: #06b6d4;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* --- Typography --- */
+.cert-title {
+  color: var(--text-primary, #ffffff);
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.cert-issuer {
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-issuer span {
+  color: #d4d4d8;
+}
+
+/* --- Credential Row --- */
+.cert-credential {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Pushes to bottom */
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cred-label {
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+
+.cred-id {
+  color: #d4d4d8;
+  font-size: 0.85rem;
+  font-family: monospace;
+}
+
+/* --- Button --- */
+.cert-view-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: #09090b; /* Very dark grayish black */
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.cert-view-btn:hover {
+  background: #18181b;
+}
+
+.btn-icon {
+  opacity: 0.7;
+}

@@ -1,0 +1,225 @@
+/* --- Base Section Setup --- */
+.projects-section {
+  position: relative;
+  background-color: #050505;
+  padding: 5rem 0;
+  overflow: hidden;
+}
+
+.projects-section .container {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- NEW: Ambient Glowing Background --- */
+.projects-bg-glows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* --- NEW: Drifting Data Matrix Pattern --- */
+.projects-pattern-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  
+  /* Creates an elegant technical dot grid */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+  background-size: 35px 35px;
+  
+  /* Fade out smoothly at the top and bottom edges so it blends flawlessly into adjacent sections */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  
+  animation: moveDots 20s linear infinite;
+}
+
+@keyframes moveDots {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    /* Values must perfectly match the background-size (35px) for a seamless loop */
+    background-position: 35px 35px;
+  }
+}
+
+.proj-glow {
+  position: absolute;
+  filter: blur(150px);
+  opacity: 0.3;
+  border-radius: 50%;
+  animation: pulseGlow 10s infinite alternate ease-in-out;
+}
+
+.proj-glow-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(139, 92, 246, 0.4); /* Purple */
+  top: -10%;
+  right: -10%;
+}
+
+.proj-glow-2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(59, 130, 246, 0.3); /* Blue */
+  bottom: -20%;
+  left: -10%;
+  animation-delay: -5s;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.2; }
+  100% { transform: scale(1.2); opacity: 0.4; }
+}
+
+/* --- Grid & Glass Cards --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  background: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+}
+
+/* --- Spotlight Radial Hover Effect --- */
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+    rgba(59, 130, 246, 0.15),
+    transparent 40%
+  );
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-content {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* --- Headers & Links --- */
+.project-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.folder-icon {
+  color: var(--accent, #3b82f6);
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+}
+
+.project-links a {
+  color: var(--text-secondary, #a1a1aa);
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+}
+
+.project-links a:hover {
+  color: var(--accent, #3b82f6);
+  transform: scale(1.1);
+}
+
+.project-title {
+  font-size: 1.4rem;
+  color: var(--text-primary, #ffffff);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-title {
+  color: var(--accent, #3b82f6);
+}
+
+.project-date {
+  font-size: 0.85rem;
+  font-family: monospace;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1.5rem;
+}
+
+.project-desc {
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 1rem;
+  line-height: 1.7;
+  flex-grow: 1;
+  margin-bottom: 2rem;
+}
+
+/* --- NEW: Tech Stack Chips --- */
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-tech-list li {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #a1a1aa);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project-card:hover .project-tech-list li {
+  border-color: rgba(59, 130, 246, 0.2);
+}

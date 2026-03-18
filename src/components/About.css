@@ -1,0 +1,307 @@
+/* --- Base Section Setup --- */
+.about-section {
+  position: relative;
+  overflow: hidden;
+  /* Added a base dark background just in case you don't have one globally */
+  background-color: #050505; 
+  padding: 5rem 0;
+}
+
+/* Ensure content sits above the animated background */
+.about-section .container {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- Decorative Grid Patches --- */
+.about-grid-patch {
+  position: absolute;
+  width: 400px;
+  height: 1200px;
+  background-size: 30px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.90) 8px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-grid-patch.top-right {
+  top: -50px;
+  right: -90px;
+  mask-image: radial-gradient(circle at top right, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at top right, black 30%, transparent 70%);
+}
+
+.about-grid-patch.bottom-left {
+  bottom: -50px;
+  left: -90px;
+  mask-image: radial-gradient(circle at bottom left, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at bottom left, black 30%, transparent 70%);
+}
+
+/* --- NEW: Background Animation --- */
+.bg-animation-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: floatBlobs 15s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(59, 130, 246, 0.6); /* Blue */
+  top: -10%;
+  left: -10%;
+  animation-duration: 12s;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: rgba(139, 92, 246, 0.4); /* Purple */
+  bottom: -20%;
+  right: -10%;
+  animation-duration: 18s;
+  animation-delay: -2s;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: rgba(16, 185, 129, 0.3); /* Emerald */
+  top: 40%;
+  left: 40%;
+  animation-duration: 20s;
+  animation-delay: -5s;
+}
+
+@keyframes floatBlobs {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(40px, 40px) scale(1.05);
+  }
+}
+
+/* --- Existing Styles (Kept exactly as you had them) --- */
+.about-header {
+  margin-bottom: 4rem;
+  max-width: 800px;
+}
+
+.about-header .section-title {
+  opacity: 1;
+  transform: none;
+}
+
+.about-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-primary, #ffffff);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* --— Download CV Button --- */
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 2rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+}
+
+.cv-download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.55);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+     grid-template-columns: repeat(4, 1fr);
+     grid-auto-rows: minmax(180px, auto);
+  }
+}
+
+.bento-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(16px); /* Slightly increased blur for better interaction with blobs */
+  -webkit-backdrop-filter: blur(16px);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.15);
+}
+
+.bento-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+}
+
+.bento-icon {
+  color: var(--accent, #3b82f6);
+}
+
+.bento-title {
+  color: var(--text-primary, #ffffff);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.bento-content {
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-family: monospace;
+}
+
+.bento-glow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .bento-card.col-span-1 { grid-column: span 1 / span 1; }
+}
+
+.tech-categories-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+}
+
+.category-header .bento-icon {
+  color: var(--accent, #3b82f6);
+}
+
+.category-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary, #ffffff);
+  letter-spacing: -0.5px;
+}
+
+/* Override the default bento grid to fit more smaller cards */
+.tech-category-section .bento-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .tech-category-section .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-category-section .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 160px; /* Force uniform height for the small cards */
+  }
+}
+
+.bento-card.small-card {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.center-content {
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.tech-icon-large {
+  font-size: 3rem;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.bento-card:hover .tech-icon-large {
+  transform: scale(1.1) translateY(-5px);
+}
+
+.tech-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary, #ffffff);
+  letter-spacing: 0.5px;
+}
