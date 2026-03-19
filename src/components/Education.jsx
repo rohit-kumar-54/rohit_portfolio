@@ -58,7 +58,7 @@ const Education = () => {
       date: "Dec 2025",
       colorHint: "orange",
       credentialId: "wscube-ai-dash-88",
-      link: "#"
+      link: "https://www.wscubetech.com/verify-certificate/QNWUWWS2025M3016052131"
     },
     {
       title: "Microsoft Power BI (Self Learning)",
@@ -66,7 +66,7 @@ const Education = () => {
       date: "Dec 2025",
       colorHint: "cyan",
       credentialId: "pbi-sc-2025-01",
-      link: "#"
+      link: "https://exam.skillcourse.in/student/view_certificate?uid=SC-78C46EBC7C"
     },
     {
       title: "Python (Basic)",
@@ -74,7 +74,7 @@ const Education = () => {
       date: "Nov 2025",
       colorHint: "green",
       credentialId: "f581447a167a",
-      link: "#"
+      link: "https://www.hackerrank.com/certificates/cea4412ec816"
     },
     {
       title: "50 days of Coding Badge",
@@ -82,7 +82,7 @@ const Education = () => {
       date: "Dec 2024",
       colorHint: "cyan",
       credentialId: "leetcode-50-days",
-      link: "#"
+      link: "https://leetcode.com/medal/?showImg=0&id=9593753&isLevel=false"
     }
   ];
 
