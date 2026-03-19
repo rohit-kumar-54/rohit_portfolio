@@ -35,15 +35,15 @@ const Projects = () => {
       date: "May 2025",
       desc: "Performed comprehensive EDA on a real-world crime dataset. Analyzed crime trends through temporal, categorical, demographic, and geographic visualizations. Delivered actionable insights supporting data-driven crime prevention.",
       techStack: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-      link: "#",
-      github: "#",
+      link: "https://github.com/rohit-kumar-54/Crime_Analysis_Project",
+      github: "https://github.com/rohit-kumar-54/Crime_Analysis_Project",
     },
     {
       title: "Sales Analytics | Blinkit",
       date: "Apr 2025",
       desc: "Developed an interactive Sales Dashboard to analyze performance across outlet types, product categories, and locations. Identified key insights like peak sales periods and Tier 3 city contributions.",
       techStack: ["MS Excel", "Pivot Tables", "Data Visualization"],
-      link: "#",
+      link: "https://www.linkedin.com/posts/rohit-kr-_exceldashboard-salesanalytics-datavisualization-activity-7316833822312935424-nu7_?utm_source=share&utm_medium=member_desktop&rcm=ACoAAES_F90BL57vy9PIMBWyxUAQiF7ZX8K1V3s",
       github: "#",
     },
     {
@@ -51,7 +51,7 @@ const Projects = () => {
       date: "Apr 2025",
       desc: "Processed and analyzed raw sales data to identify trends and customer behavior. Built an interactive dashboard to visualize order patterns and top-performing demographic segments.",
       techStack: ["MS Excel", "Dashboarding", "Data Modeling"],
-      link: "#",
+      link: "https://www.linkedin.com/posts/rohit-kr-_datascience-ecommerceanalytics-powerbi-activity-7313791030082916352-ZTO5?utm_source=share&utm_medium=member_desktop&rcm=ACoAAES_F90BL57vy9PIMBWyxUAQiF7ZX8K1V3s",
       github: "#",
     },
   ];

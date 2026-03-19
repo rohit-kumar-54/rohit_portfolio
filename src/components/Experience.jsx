@@ -11,6 +11,13 @@ const Experience = () => {
   const itemRef = useRef(null);
   const headerRef = useRef(null);
 
+  const handleCardClick = () => {
+    window.open(
+      "https://drive.google.com/drive/u/4/folders/1oew2ZKLlGFMZ3ZinESZmsx5-sP33sukx",
+      "_blank"
+    );
+  };
+
   useEffect(() => {
     // Animate the main section heading
     gsap.fromTo(
@@ -103,7 +110,17 @@ const Experience = () => {
           <div className="timeline-item" ref={itemRef}>
             <div className="timeline-dot"></div>
 
-            <div className="experience-card glass">
+            <div
+              className="experience-card glass"
+              onClick={handleCardClick}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  handleCardClick();
+                }
+              }}
+            >
               <div className="experience-header">
                 <div className="role-company">
                   <h3 className="role">Summer Training in C++ & DSA</h3>
